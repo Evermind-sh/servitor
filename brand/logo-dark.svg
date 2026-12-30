@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" fill="none">
+  <title>servitor</title>
+  <g transform="translate(8 12) scale(3.5)">
+    <path d="M2.6 14.6V7.6Q2.6 3.7 8 1.3Q13.4 3.7 13.4 7.6V14.6" stroke="#E6DDC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.4 11.4V13.4M8 11.4V14M9.6 11.4V13.4" stroke="#8A857B" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="8" cy="7.4" r="2.1" stroke="#E3242B" stroke-width="0.7" stroke-opacity="0.45"/>
+    <circle cx="8" cy="7.4" r="1.05" fill="#E3242B"/>
+  </g>
+  <text x="72" y="52" fill="#E6DDC8" font-family="Inter, Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6">SERVITOR</text>
+</svg>
