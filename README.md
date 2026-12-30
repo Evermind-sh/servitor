@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img alt="servitor" src="brand/logo-light.svg" width="256">
+  </picture>
+</p>
+
 # servitor
 
 A signed, atomic update pipeline for Unix devices: a Raspberry Pi, a handheld, a kiosk, any Linux or macOS box that
