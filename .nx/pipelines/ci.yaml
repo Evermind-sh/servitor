@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+#
+# CI for servitor, on Nx Cloud CI. There are no GitHub Actions workflows.
+#
+# One job on one Ubuntu machine. Go, Python and their tools are installed in a job step, so `workers: false` keeps every
+# task on that machine (a tool installed in a job step does not exist on a worker). There is one Nx project, so
+# distribution adds nothing.
+name: CI
+
+on:
+  pull-requests:
+    event: PR
+  main-pushes:
+    event: PUSH
+    branches: [main]
+
+env:
+  # corepack fetches the pnpm that package.json names; the image's own pnpm is older. Never wait for a prompt.
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+  # Ubuntu's Go is older than go.mod's toolchain line: let it fetch that exact toolchain, checked against the Go
+  # checksum database, so CI builds with the same compiler as a release.
+  GOTOOLCHAIN: auto
+
+jobs:
+  check:
+    name: Check
+    resource-class: docker_linux_amd64/small
+    image: ubuntu24.04-node24.22-v3
+    init-steps:
+      - name: Checkout
+        uses: nrwl/nx-cloud-workflows/v6/workflow-steps/checkout/main.yaml
+      - name: Install dependencies
+        # pnpm-workspace.yaml's supply-chain settings apply: an install that trips one fails the job, it is not loosened.
+        script: pnpm install --frozen-lockfile
+    workers: false
+    timeout-minutes: 20
+    steps:
+      - name: Install Go, a C compiler for the race detector, and Python's cryptography
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends golang-go build-essential python3 python3-cryptography
+      - name: Vet and test the Go module, and test the release kit
+        run: pnpm nx run-many -t vet test test-releasekit test-worker
+      - name: Check formatting
+        run: pnpm format:check

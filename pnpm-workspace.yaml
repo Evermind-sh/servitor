@@ -1,0 +1,17 @@
+# servitor is a Go module: Node is here only for the tools that check it (Nx, Prettier) and the release kit's Worker
+# tests, which use Node's own test runner.
+
+# Supply-chain settings (https://pnpm.io/settings) for those tools.
+#
+# A version must have been on the registry for a day before it can be installed, so a hijacked release has time to be
+# caught and pulled first.
+minimumReleaseAge: 1440
+# Refuse a version whose publish is less trusted than an earlier one's (say, published with a token after earlier
+# versions came from trusted publishing with provenance): the sign of a stolen publish token.
+trustPolicy: no-downgrade
+# Dependencies of dependencies must come from the registry, never a git repo or a tarball URL.
+blockExoticSubdeps: true
+# No dependency runs install scripts unless listed here; an unlisted one fails the install instead of being skipped.
+strictDepBuilds: true
+allowBuilds:
+  nx: false

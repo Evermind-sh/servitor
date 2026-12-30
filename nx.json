@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "!{projectRoot}/node_modules/**/*", "!{projectRoot}/dist/**/*"],
+    "go": [
+      "{projectRoot}/go.mod",
+      "{projectRoot}/**/*.go",
+      {
+        "runtime": "go version"
+      }
+    ],
+    "releasekit": [
+      "{projectRoot}/releasekit/**/*",
+      "{projectRoot}/tests/**/*",
+      {
+        "runtime": "python3 --version && python3 -c 'import cryptography; print(cryptography.__version__)'"
+      }
+    ],
+    "worker": [
+      "{projectRoot}/releasekit/worker.mjs",
+      "{projectRoot}/tests/worker.test.mjs",
+      {
+        "runtime": "node --version"
+      }
+    ]
+  },
+  "targetDefaults": {
+    "vet": {
+      "cache": true,
+      "inputs": ["go"]
+    },
+    "test": {
+      "cache": true,
+      "inputs": ["go"]
+    },
+    "test-releasekit": {
+      "cache": true,
+      "inputs": ["releasekit"]
+    },
+    "test-worker": {
+      "cache": true,
+      "inputs": ["worker"]
+    }
+  },
+  "analytics": false
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "name": "servitor",
+  "projectType": "library",
+  "targets": {
+    "vet": {
+      "command": "go vet ./..."
+    },
+    "test": {
+      "command": "go test -race ./..."
+    },
+    "test-releasekit": {
+      "command": "python3 -m unittest discover -s tests"
+    },
+    "test-worker": {
+      "command": "node --test tests/worker.test.mjs"
+    }
+  }
+}

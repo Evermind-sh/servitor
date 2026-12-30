@@ -1,0 +1,42 @@
+name: Bug report
+description: An update, rollback, report or release tool did something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: >-
+        The smallest config, feed and commands that show the problem, or a failing Go test. Leave out signing keys,
+        DSNs and private feed URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: What it printed, its exit status, and `updates/status.json` from the install root if there is one.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What you expected instead, and why.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: servitor version
+      description: "`device-update version`, or the version in your go.mod"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and CPU
+      description: For example Debian 13 on arm64, macOS 26 on Apple silicon.
+    validations:
+      required: true
