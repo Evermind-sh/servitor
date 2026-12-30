@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
-    <img alt="servitor" src="brand/logo-light.svg" width="256">
+    <img alt="servitor" src="brand/logo-light.svg" width="320">
   </picture>
 </p>
 
@@ -311,6 +311,17 @@ The test script receives a temporary candidate origin and should install and rol
 For debugging, configure `sources.SourceArchive` with the product's private Sentry project and file lists. Run `sh releasekit/go-symbols.sh binary output tag checkout org/project docker-image arm64` with Go, Docker, Sentry CLI and an image containing objcopy and cmp. Use a dash for org/project to verify without uploading.
 
 Run `python3 -m unittest discover -s tests` and `node --test tests/worker.test.mjs` (Node 20+) alongside the Go tests.
+
+## The name
+
+_Servitor_ is Late Latin for a servant or attendant, from _servire_, to serve. The project takes the word from
+[Warhammer 40,000](https://warhammer40k.fandom.com/wiki/Servitor), where a servitor is a mindless cyborg drone, part
+flesh and part machine, programmed for one simple task that it carries out without tiring, questioning or
+improvising: a reactor tended, a cargo hauled, a weapon calibrated. That is the job here too: a small program on the
+device that does one thing, applying updates, exactly as its trust list and config allow, and nothing else. Unlike its
+namesake, nobody was harmed in its making.
+
+Warhammer 40,000 is a trademark of Games Workshop. servitor is not affiliated with or endorsed by Games Workshop.
 
 ## Contributing and security
 

@@ -1,25 +1,28 @@
 # servitor brand
 
-**servitor**: updates your devices can trust.
+**servitor**: the machine that serves, and never stops.
 
-The mark is a shield with an arrow coming down into it. The arrow is the update arriving; the shield is servitor
-checking its signature and keeping the device safe while it switches. Only the arrow carries colour.
+The mark is a servitor's cowl: a pointed hood with one red optic that never closes and a vent grille below it. The
+optic is servitor watching the device; the grille is the machine breathing. Only the optic carries colour. The look
+is a nod to the grim cyborg servants servitor is named after (see "The name" in the [README](../README.md#the-name)),
+drawn from scratch: it uses no artwork or symbols from Warhammer 40,000.
 
-| File             | Use                                                                               |
-| ---------------- | --------------------------------------------------------------------------------- |
-| `icon.svg`       | 16×16, monochrome `currentColor`, for UI chrome and lists.                        |
-| `mark.svg`       | App tile: Paper shield and Signal Amber arrow on Graphite. Avatars and app icons. |
-| `logo-dark.svg`  | Lockup for dark backgrounds.                                                      |
-| `logo-light.svg` | Lockup for light backgrounds.                                                     |
+| File             | Use                                                                           |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `icon.svg`       | 16×16, monochrome `currentColor`, for UI chrome and lists.                    |
+| `mark.svg`       | App tile: Bone cowl, Ash grille and Optic red on Void. Avatars and app icons. |
+| `logo-dark.svg`  | Lockup for dark backgrounds.                                                  |
+| `logo-light.svg` | Lockup for light backgrounds.                                                 |
 
 ## Colour
 
-| Name         | Hex       | Role                                     |
-| ------------ | --------- | ---------------------------------------- |
-| Graphite     | `#12161C` | Background, and shield and text on light |
-| Paper        | `#F2F5F7` | Shield and text on dark                  |
-| Signal Amber | `#FFB020` | The arrow on dark                        |
-| Ochre        | `#9A5B00` | The arrow on light                       |
+| Name      | Hex       | Role                                   |
+| --------- | --------- | -------------------------------------- |
+| Void      | `#0C0C0E` | Background, and cowl and text on light |
+| Bone      | `#E6DDC8` | Cowl and text on dark                  |
+| Ash       | `#6E6A62` | The grille (`#8A857B` on dark)         |
+| Optic     | `#E3242B` | The optic on dark                      |
+| Old blood | `#A8161C` | The optic on light                     |
 
-The wordmark is lowercase **servitor**, set in Inter (or the system sans) at weight 650 with tight tracking. Keep the
-shield in the text colour.
+The optic's outer ring is the optic colour at 45% opacity. The wordmark is uppercase **SERVITOR**, set in Inter (or
+the system sans) at weight 700 with wide tracking (6 at 34px). Keep the cowl in the text colour.
