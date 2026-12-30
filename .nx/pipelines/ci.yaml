@@ -10,6 +10,7 @@ name: CI
 on:
   pull-requests:
     event: PR
+    branches: [main]
   main-pushes:
     event: PUSH
     branches: [main]
